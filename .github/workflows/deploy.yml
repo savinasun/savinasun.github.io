@@ -1,0 +1,64 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile CV
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: cv.tex
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site/static _site/cv
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' \
+            --exclude '*.tex' --exclude '*.aux' --exclude '*.log' --exclude '*.out' \
+            --exclude '*.fls' --exclude '*.fdb_latexmk' --exclude 'cv.pdf' \
+            --exclude 'DEPLOY.md' --exclude '.gitignore' ./ _site/
+          # CV addresses: /cv.pdf (main), /cv/ (redirect), /CV.pdf and /static/CV.pdf (old links)
+          cp cv.pdf _site/cv.pdf
+          cp cv.pdf _site/CV.pdf
+          cp cv.pdf _site/static/CV.pdf
+          cat > _site/cv/index.html <<'HTML'
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>CV</title>
+          <meta http-equiv="refresh" content="0; url=../cv.pdf">
+          <link rel="canonical" href="../cv.pdf">
+          <a href="../cv.pdf">CV (PDF)</a>
+          HTML
+          touch _site/.nojekyll
+          # Stamp the footer with the date of the latest commit
+          UPDATED=$(TZ=America/New_York git log -1 --format=%cd --date=format-local:'%B %Y')
+          sed -i "s|<span id=\"last-updated\">[^<]*</span>|<span id=\"last-updated\">${UPDATED}</span>|" _site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

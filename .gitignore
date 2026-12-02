@@ -1,0 +1,12 @@
+.DS_Store
+_site/
+
+# LaTeX build output (the CV PDF is compiled by the deploy workflow)
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+cv.pdf
+static/CV.pdf

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shangwen Sun</title>
+    <title>Shangwen (Savina) Sun</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
@@ -89,7 +89,42 @@
         }
 
         .publication {
-            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .publication .teaser {
+            flex: 0 0 240px;
+            display: block;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .publication .teaser img,
+        .publication .teaser video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+        }
+
+        .publication .teaser.figure {
+            background: #fff;
+            color-scheme: light;
+        }
+
+        .publication .teaser.figure img {
+            aspect-ratio: auto;
+            height: auto;
+        }
+
+        .publication .pub-info {
+            flex: 1;
+            min-width: 0;
         }
 
         .publication .title {
@@ -152,6 +187,16 @@
             .profile-info p {
                 text-align: left;
             }
+
+            .publication {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .publication .teaser {
+                flex-basis: auto;
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -160,51 +205,94 @@
         <img src="profile.jpg" alt="Shangwen Sun" class="profile-photo">
 
         <div class="profile-info">
-            <h1>Shangwen Sun</h1>
+            <h1>Shangwen (Savina) Sun</h1>
             <p>
-                I am a research assistant at New York University, working on deep learning under the guidance of Prof. <a href="https://atcold.github.io">Alfredo Canziani</a> and Prof. <a href="http://yann.lecun.com">Yann LeCun</a>. 
-                My research interests include developing a deeper understanding of LLMs with the goal of improving their efficiency and reliability, 
-                and bringing general intelligence into the physical world.
+                I am a researcher at Skild AI, where I work closely with Prof. <a href="https://www.cs.cmu.edu/~abhinavg/">Abhinav Gupta</a> and <a href="https://pedro-morgado.github.io/">Pedro Morgado</a>.
+                Previously, I was a research assistant at New York University, advised by Prof. <a href="https://atcold.github.io">Alfredo Canziani</a> and Prof. <a href="http://yann.lecun.com">Yann LeCun</a>.
             </p>
             <p>
-                Previously, I received a B.S. in Mathematics and a B.S. in Economics as a double degree from Peking University and an M.S. in 
-                Financial Engineering from Baruch College, CUNY. Before transitioning to AI research, 
-                I worked in the hedge fund industry for over two years.
+                I am broadly interested in robot learning and foundation models. My research is driven by two questions: how can foundation models
+                advance physical intelligence, and how can we deploy them reliably in the real world? I am also interested in understanding the
+                internal mechanisms of foundation models and how their architectures evolve.
+            </p>
+            <p>
+                I received a B.S. in Mathematics and a B.S. in Economics as a double degree from Peking University and an M.S. in
+                Financial Engineering from Baruch College, CUNY. Before transitioning to AI research,
+                I worked in the hedge fund industry as a quantitative researcher and trader for over two years.
             </p>
             <div class="links">
-                Email: shangwen.sun@nyu.edu | <a href="https://github.com/savinasun/savinasun.github.io/blob/main/CV.pdf">Resume</a> | <a href="https://github.com/savinasun">Github</a> | <a href="https://savinasun.github.io/obsidianvault/">Notes</a>
-            </div>
+                Email: shangwen.sun@nyu.edu | <a href="cv.pdf">Resume</a> | <a href="https://scholar.google.com/citations?user=whZi8K0AAAAJ&amp;hl=en">Google Scholar</a> | <a href="https://github.com/savinasun">Github</a>            </div>
         </div>
     </div>
 
-    <h2>Experience</h2>
+    <h2>Research Experience</h2>
     <div class="honors-item">
-        <strong>Research Assistant</strong> — New York University<br>
+        <strong>Researcher</strong> — Skild AI<br>
     </div>
     <div class="honors-item" style="margin-top: 15px;">
-        <strong>Quantitative Researcher</strong> — A Hedge Fund in New York<br>
+        <strong>Research Assistant</strong> — New York University<br>
     </div>
 
     <h2>Publications</h2>
     <div class="publication">
-        <div class="title">
-            <a href="">The Spike, the Sparse and the Sink: Anatomy of Massive Activations and Attention Sinks</a>
+        <a class="teaser" href="https://dfm-policy.github.io/"><video src="media/overview.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Discrete Flow Matching Policy teaser"></video></a>
+        <div class="pub-info">
+            <div class="title">
+                <a href="https://dfm-policy.github.io/">Discrete Flow Matching Policy: Learning to Act in Discrete Space</a>
+            </div>
+            <div class="authors">
+                Kexin Shi*, <strong>Shangwen Sun*</strong>, Jiachen Zhu, Shikhar Bahl, Deepak Pathak
+            </div>
+            <div class="venue">
+                [<a href="https://dfm-policy.github.io/">project page</a>] [<a href="https://dfm-policy.github.io/static/dfmp/paper.pdf">paper</a>] <span class="note">Preprint</span> (* Equal contribution)
+            </div>
+            <div class="venue">
+            A robot policy that generates actions as discrete tokens via flow matching, robust and fast at inference.
+            </div>
         </div>
-        <div class="authors">
-            <strong>Shangwen Sun</strong>, Alfredo Canziani, Yann LeCun, Jiachen Zhu
+    </div>
+
+    <div class="publication">
+        <a class="teaser figure" href="https://gha-attention.github.io/"><img src="media/gha_teaser_combo.png" alt="Gated hybrid attention architecture and perplexity vs. sliding-window size" loading="lazy"></a>
+        <div class="pub-info">
+            <div class="title">
+                <a href="https://gha-attention.github.io/">When Shorter Is Better: Very Short Sliding Windows in Gated Hybrid Attention</a>
+            </div>
+            <div class="authors">
+                <strong>Shangwen Sun</strong>, Alfredo Canziani, Yann LeCun, Zhuang Liu, Jiachen Zhu
+            </div>
+            <div class="venue">
+                [<a href="https://gha-attention.github.io/">project page</a>] [<a href="https://gha-attention.github.io/static/paper.pdf">paper</a>] <span class="note">Preprint</span>
+            </div>
+            <div class="venue">
+            A gated hybrid attention mechanism that outperforms full global attention.
+            </div>
         </div>
-        <div class="venue">
-            [<a href="https://github.com/savinasun/SpikeSparseSink">code</a>] [<a href="https://arxiv.org/abs/2603.05498">arXiv</a>] Accepted ICML 2026
+    </div>
+
+    <div class="publication">
+        <a class="teaser figure" href="https://spike-sparse-sink.github.io/"><img src="media/spike_teaser_poster.jpg" alt="Massive activations and attention sinks, from the Spike poster" loading="lazy"></a>
+        <div class="pub-info">
+            <div class="title">
+                <a href="https://spike-sparse-sink.github.io/">The Spike, the Sparse and the Sink: Anatomy of Massive Activations and Attention Sinks</a>
+            </div>
+            <div class="authors">
+                <strong>Shangwen Sun</strong>, Alfredo Canziani, Yann LeCun, Jiachen Zhu
+            </div>
+            <div class="venue">
+                [<a href="https://spike-sparse-sink.github.io/">project page</a>] [<a href="https://github.com/savinasun/SpikeSparseSink">code</a>] [<a href="https://arxiv.org/abs/2603.05498">arXiv</a>] <span class="note">ICML 2026</span>
+            </div>
+            <div class="venue">
+            A mechanistic interpretation of attention sinks and massive activations in LLMs.
+            </div>
         </div>
-        <div class="venue">
-        We provide a mechanistic account of why massive activations and attention sinks co-emerge in pre-trained LLMs. We show that normalization links the two by converting massive activations into near-constant hidden states that can induce sinks. We find that attention-space geometry and training context lengths shape sink behavior, biasing some heads toward short-range structure. Since the two phenomena can be reduced independently without hurting modeling performance, their overlap appears incidental rather than functionally necessary.          </div>
     </div>
 
     <!-- Add more publications as needed -->
     <!-- Template:
     <div class="publication">
         <div class="title">
-            <a href="ARXIV_OR_PAPER_LINK">Paper Title</a>
+            <a href="PROJECT_PAGE_LINK">Paper Title</a>
         </div>
         <div class="authors">
             Author1, <strong>Shangwen Sun</strong>, Author2
@@ -222,12 +310,8 @@
         </p>
     </div>
 
-    <div style="margin-top: 50px; text-align: center;">
-        <script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=uLLJorc5MO5h93RfIlxQo_SWaJA1N8CiEF5A6c5M4DY&cl=ff0000&w=80"></script>
-    </div>
-
-    <footer style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee; color: #999; font-size: 13px;">
-        Last updated: November 2026
+    <footer style="margin-top: 120px; padding-top: 20px; border-top: 1px solid #eee; color: #999; font-size: 13px;">
+        Last updated: <span id="last-updated">December 2026</span>
     </footer>
 </body>
 </html>
